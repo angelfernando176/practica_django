@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Proveedores{% endblock %}
+
+{% block content %}
+<h1>Proveedores</h1>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Buscar por nombre..." value="{{ request.GET.q }}">
+    <button type="submit">Buscar</button>
+    <a href="{% url 'proveedor:list' %}" class="btn btn-secondary">Limpiar</a>
+</form>
+
+<a href="{% url 'proveedor:create' %}" class="btn">Nuevo Proveedor</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>RUC</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>País</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for proveedor in proveedores %}
+        <tr>
+            <td>{{ proveedor.codigo|default:"-" }}</td>
+            <td>{{ proveedor.nombre }}</td>
+            <td>{{ proveedor.ruc|default:"-" }}</td>
+            <td>{{ proveedor.telefono|default:"-" }}</td>
+            <td>{{ proveedor.email|default:"-" }}</td>
+            <td>{{ proveedor.id_pais.descripcion }}</td>
+            <td>{{ proveedor.get_tipo_display }}</td>
+            <td>{{ proveedor.get_estado_display }}</td>
+            <td class="actions">
+                <a href="{% url 'proveedor:update' proveedor.pk %}" class="btn">Editar</a>
+                <a href="{% url 'proveedor:delete' proveedor.pk %}" class="btn btn-danger">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="9">No hay proveedores.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="pagination">
+    <span class="step-links">
+        {% if page_obj.has_previous %}
+            <a href="?page=1{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">&laquo; primera</a>
+            <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">anterior</a>
+        {% endif %}
+
+        <span class="current">
+            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}.
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">siguiente</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">última &raquo;</a>
+        {% endif %}
+    </span>
+</div>
+{% endblock %}

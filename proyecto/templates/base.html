@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mi Proyecto{% endblock %}</title>
+     {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">   
+</head>
+<body>
+    <nav>
+        <a href="{% url 'articulo:list' %}">Artículos</a> |
+        <a href="{% url 'empleados:list' %}">Empleados</a> |
+        <a href="{% url 'proveedor:list' %}">Proveedores</a>
+    </nav>
+    <hr>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
